@@ -77,6 +77,40 @@ function GalleryPage() {
           </div>
         </div>
       </section>
+
+      <section className="py-20 md:py-28 bg-[image:var(--gradient-soft)] border-t border-border">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary text-center">About The Loft</p>
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold tracking-tight leading-tight text-center">
+            Behind every photo is a young person finding their way home.
+          </h2>
+          <div className="mt-10 space-y-6 text-lg text-muted-foreground leading-relaxed">
+            <p>
+              The Loft was built on a simple, stubborn belief: that no young person should
+              have to face a cold night, an unsafe home, or an uncertain tomorrow alone.
+              For youth ages 12 to 17 in Walla Walla and beyond, our doors are open at every
+              hour — not as a favor, but as a promise.
+            </p>
+            <p>
+              What you see in these photos isn't staged. It's birthdays remembered, first
+              meals shared, laughter that echoes through hallways once filled with worry.
+              It's a quiet conversation with a case worker who finally listened. It's the
+              moment a teenager realizes that asking for help didn't make them a burden —
+              it made them brave.
+            </p>
+            <p>
+              We are case managers, volunteers, donors, and neighbors who chose to show up.
+              We believe in family reconciliation when it's possible, in long-term stability
+              when it's needed, and in a young person's right to be seen, fed, and safe — always.
+              Every smile here is a small victory. Every photo, a reminder of why we keep the
+              lights on.
+            </p>
+            <p className="text-foreground font-medium">
+              The Loft isn't just shelter. It's where the next chapter begins.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
