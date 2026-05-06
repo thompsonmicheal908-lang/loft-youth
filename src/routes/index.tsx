@@ -150,8 +150,11 @@ function Index() {
       </section>
 
       {/* Services */}
-      <section id="services" className="py-24 md:py-28 bg-[image:var(--gradient-soft)]">
-        <div className="container mx-auto px-6">
+      <section id="services" className="relative py-24 md:py-28 bg-[image:var(--gradient-soft)] overflow-hidden">
+        {/* Decorative animated blobs */}
+        <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[image:var(--gradient-warm)] opacity-20 blur-3xl animate-float" />
+        <div className="pointer-events-none absolute -bottom-32 -right-20 h-80 w-80 rounded-full bg-accent/30 blur-3xl animate-float" style={{ animationDelay: "1.5s" }} />
+        <div className="relative container mx-auto px-6">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">What We Offer</p>
             <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">
@@ -159,12 +162,13 @@ function Index() {
             </h2>
           </div>
           <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map(({ icon: Icon, title, desc }) => (
+            {services.map(({ icon: Icon, title, desc }, idx) => (
               <div
                 key={title}
-                className="group rounded-2xl bg-card p-8 shadow-[var(--shadow-soft)] border border-border/50 hover:shadow-[var(--shadow-warm)] hover:-translate-y-1 transition-all duration-300"
+                className="group rounded-2xl bg-card p-8 shadow-[var(--shadow-soft)] border border-border/50 hover:shadow-[var(--shadow-warm)] hover:-translate-y-1 transition-all duration-300 animate-rise"
+                style={{ animationDelay: `${idx * 100}ms` }}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[image:var(--gradient-warm)] text-primary-foreground">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[image:var(--gradient-warm)] text-primary-foreground transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                   <Icon className="h-6 w-6" />
                 </div>
                 <h3 className="mt-6 text-xl font-semibold tracking-tight">{title}</h3>
