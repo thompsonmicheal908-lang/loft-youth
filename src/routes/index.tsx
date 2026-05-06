@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import heroImage from "@/assets/hero-loft.jpg";
 import { Button } from "@/components/ui/button";
-import { Heart, Home, Phone, MapPin, Clock, Users, Shield, HandHeart, ArrowRight } from "lucide-react";
+import { Heart, Home, Phone, MapPin, Clock, Users, Shield, HandHeart, ArrowRight, Menu } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,12 +43,55 @@ function Index() {
             <Home className="h-6 w-6" />
             <span className="text-xl font-semibold tracking-tight">The Loft</span>
           </div>
-          <a
-            href="tel:+15098760130"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary-foreground/95 px-5 py-2 text-sm font-medium text-primary shadow-md hover:bg-primary-foreground"
-          >
-            <Phone className="h-4 w-4" /> (509) 876-0130
-          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href="tel:+15098760130"
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary-foreground/95 px-5 py-2 text-sm font-medium text-primary shadow-md hover:bg-primary-foreground"
+            >
+              <Phone className="h-4 w-4" /> (509) 876-0130
+            </a>
+            <Sheet>
+              <SheetTrigger asChild>
+                <button
+                  aria-label="Open menu"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground backdrop-blur hover:bg-primary-foreground/20 transition"
+                >
+                  <Menu className="h-5 w-5" />
+                </button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[85vw] sm:w-96">
+                <SheetHeader>
+                  <SheetTitle className="flex items-center gap-2">
+                    <Home className="h-5 w-5 text-primary" /> The Loft
+                  </SheetTitle>
+                </SheetHeader>
+                <nav className="mt-8 flex flex-col gap-1 px-1">
+                  {[
+                    { href: "#mission", label: "Our Mission" },
+                    { href: "#services", label: "What We Offer" },
+                    { href: "#support", label: "Support Our Youth" },
+                    { href: "#contact", label: "Contact" },
+                  ].map((l) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      className="rounded-lg px-4 py-3 text-base font-medium text-foreground hover:bg-muted transition"
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+                </nav>
+                <div className="mt-8 space-y-3 border-t border-border pt-6 px-1">
+                  <a href="tel:+15098760130" className="flex items-center gap-3 rounded-lg bg-[image:var(--gradient-warm)] px-4 py-3 text-primary-foreground shadow-[var(--shadow-warm)]">
+                    <Phone className="h-4 w-4" /> Call (509) 876-0130
+                  </a>
+                  <a href="https://maps.google.com/?q=534+S+3rd+Ave,+Walla+Walla,+WA+99362" target="_blank" rel="noreferrer" className="flex items-start gap-3 px-4 py-2 text-sm text-muted-foreground hover:text-primary">
+                    <MapPin className="h-4 w-4 mt-0.5" /> 534 S 3rd Ave<br/>Walla Walla, WA 99362
+                  </a>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </header>
 
@@ -90,7 +134,7 @@ function Index() {
       </section>
 
       {/* Mission */}
-      <section className="py-24 md:py-32">
+      <section id="mission" className="py-24 md:py-32">
         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Our Mission</p>
@@ -114,7 +158,7 @@ function Index() {
       </section>
 
       {/* Services */}
-      <section className="py-24 md:py-28 bg-[image:var(--gradient-soft)]">
+      <section id="services" className="py-24 md:py-28 bg-[image:var(--gradient-soft)]">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">What We Offer</p>
@@ -187,7 +231,7 @@ function Index() {
       </section>
 
       {/* Contact / Footer */}
-      <footer className="border-t border-border bg-muted/40">
+      <footer id="contact" className="border-t border-border bg-muted/40">
         <div className="container mx-auto px-6 py-16 grid md:grid-cols-3 gap-10">
           <div>
             <div className="flex items-center gap-2">
