@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import heroImage from "@/assets/hero-loft.jpg";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
@@ -69,19 +69,9 @@ function Index() {
                   </SheetTitle>
                 </SheetHeader>
                 <nav className="mt-8 flex flex-col gap-1 px-1">
-                  {[
-                    { href: "#mission", label: "Our Mission" },
-                    { href: "#gallery", label: "Gallery" },
-                    { href: "#contact", label: "Contact" },
-                  ].map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      className="rounded-lg px-4 py-3 text-base font-medium text-foreground hover:bg-muted transition"
-                    >
-                      {l.label}
-                    </a>
-                  ))}
+                  <a href="#mission" className="rounded-lg px-4 py-3 text-base font-medium text-foreground hover:bg-muted transition">Our Mission</a>
+                  <Link to="/gallery" className="rounded-lg px-4 py-3 text-base font-medium text-foreground hover:bg-muted transition">Gallery</Link>
+                  <a href="#contact" className="rounded-lg px-4 py-3 text-base font-medium text-foreground hover:bg-muted transition">Contact</a>
                 </nav>
                 <div className="mt-8 space-y-3 border-t border-border pt-6 px-1">
                   <a href="tel:+15098760130" className="flex items-center gap-3 rounded-lg bg-[image:var(--gradient-warm)] px-4 py-3 text-primary-foreground shadow-[var(--shadow-warm)]">
@@ -258,6 +248,13 @@ function Index() {
                 />
               </div>
             ))}
+          </div>
+          <div className="mt-12 lg:mt-20 flex justify-center">
+            <Button asChild size="lg" variant="outline" className="rounded-full px-7 h-12 text-base border-primary/30 hover:bg-primary hover:text-primary-foreground">
+              <Link to="/gallery">
+                See more photos <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
