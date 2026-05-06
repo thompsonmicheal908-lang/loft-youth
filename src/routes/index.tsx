@@ -74,8 +74,13 @@ function Index() {
                   <a href="#contact" className="rounded-lg px-4 py-3 text-base font-medium text-foreground hover:bg-muted transition">Contact</a>
                 </nav>
                 <div className="mt-8 space-y-3 border-t border-border pt-6 px-1">
-                  <a href="tel:+15098760130" className="flex items-center gap-3 rounded-lg bg-[image:var(--gradient-warm)] px-4 py-3 text-primary-foreground shadow-[var(--shadow-warm)]">
-                    <Phone className="h-4 w-4" /> Call (509) 876-0130
+                  <a
+                    href="https://www.cceasternwa.org"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 rounded-lg bg-[image:var(--gradient-warm)] px-4 py-3 text-primary-foreground shadow-[var(--shadow-warm)]"
+                  >
+                    <Heart className="h-4 w-4" /> Donate
                   </a>
                   <a href="https://maps.google.com/?q=534+S+3rd+Ave,+Walla+Walla,+WA+99362" target="_blank" rel="noreferrer" className="flex items-start gap-3 px-4 py-2 text-sm text-muted-foreground hover:text-primary">
                     <MapPin className="h-4 w-4 mt-0.5" /> 534 S 3rd Ave<br/>Walla Walla, WA 99362
