@@ -232,6 +232,36 @@ function Index() {
         </div>
       </section>
 
+      {/* Gallery */}
+      <section id="gallery" className="py-24 md:py-28 bg-[image:var(--gradient-soft)]">
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Gallery</p>
+            <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">
+              Moments from our community.
+            </h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Glimpses of joy, connection, and the everyday belonging we work to create for youth in our care.
+            </p>
+          </div>
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[gallery1, gallery2, gallery3].map((src, i) => (
+              <div
+                key={i}
+                className={`group relative overflow-hidden rounded-2xl shadow-[var(--shadow-soft)] ${i === 1 ? "lg:translate-y-8" : ""}`}
+              >
+                <img
+                  src={src}
+                  alt={`The Loft community moment ${i + 1}`}
+                  loading="lazy"
+                  className="h-72 sm:h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Contact / Footer */}
       <footer id="contact" className="border-t border-border bg-muted/40">
         <div className="container mx-auto px-6 py-16 grid md:grid-cols-3 gap-10">
