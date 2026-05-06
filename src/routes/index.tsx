@@ -74,14 +74,12 @@ function Index() {
                   <a href="#contact" className="rounded-lg px-4 py-3 text-base font-medium text-foreground hover:bg-muted transition">Contact</a>
                 </nav>
                 <div className="mt-8 space-y-3 border-t border-border pt-6 px-1">
-                  <a
-                    href="https://www.cceasternwa.org"
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    to="/donate"
                     className="flex items-center gap-3 rounded-lg bg-[image:var(--gradient-warm)] px-4 py-3 text-primary-foreground shadow-[var(--shadow-warm)]"
                   >
                     <Heart className="h-4 w-4" /> Donate
-                  </a>
+                  </Link>
                   <a href="https://maps.google.com/?q=534+S+3rd+Ave,+Walla+Walla,+WA+99362" target="_blank" rel="noreferrer" className="flex items-start gap-3 px-4 py-2 text-sm text-muted-foreground hover:text-primary">
                     <MapPin className="h-4 w-4 mt-0.5" /> 534 S 3rd Ave<br/>Walla Walla, WA 99362
                   </a>
@@ -214,9 +212,9 @@ function Index() {
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button asChild size="lg" className="rounded-full px-7 h-12 bg-primary-foreground text-primary hover:bg-primary-foreground/90 border-0">
-                  <a href="https://www.cceasternwa.org" target="_blank" rel="noreferrer">
+                  <Link to="/donate">
                     Donate <Heart className="h-4 w-4" />
-                  </a>
+                  </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full px-7 h-12 bg-transparent border-primary-foreground/60 text-primary-foreground hover:bg-primary-foreground hover:text-primary">
                   <a href="https://www.cceasternwa.org" target="_blank" rel="noreferrer">
