@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import heroImage from "@/assets/hero-loft.jpg";
+import gallery1 from "@/assets/gallery-1.jpg";
+import gallery2 from "@/assets/gallery-2.jpg";
+import gallery3 from "@/assets/gallery-3.jpg";
 import { Button } from "@/components/ui/button";
 import { Heart, Home, Phone, MapPin, Clock, Users, Shield, HandHeart, ArrowRight, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -68,8 +71,7 @@ function Index() {
                 <nav className="mt-8 flex flex-col gap-1 px-1">
                   {[
                     { href: "#mission", label: "Our Mission" },
-                    { href: "#services", label: "What We Offer" },
-                    { href: "#support", label: "Support Our Youth" },
+                    { href: "#gallery", label: "Gallery" },
                     { href: "#contact", label: "Contact" },
                   ].map((l) => (
                     <a
