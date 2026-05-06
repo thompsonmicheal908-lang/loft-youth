@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import heroImage from "@/assets/hero-loft.jpg";
+import gallery1 from "@/assets/gallery-1.jpg";
+import gallery2 from "@/assets/gallery-2.jpg";
+import gallery3 from "@/assets/gallery-3.jpg";
 import { Button } from "@/components/ui/button";
 import { Heart, Home, Phone, MapPin, Clock, Users, Shield, HandHeart, ArrowRight, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -68,8 +71,7 @@ function Index() {
                 <nav className="mt-8 flex flex-col gap-1 px-1">
                   {[
                     { href: "#mission", label: "Our Mission" },
-                    { href: "#services", label: "What We Offer" },
-                    { href: "#support", label: "Support Our Youth" },
+                    { href: "#gallery", label: "Gallery" },
                     { href: "#contact", label: "Contact" },
                   ].map((l) => (
                     <a
@@ -226,6 +228,36 @@ function Index() {
             </div>
             <div className="absolute -right-20 -bottom-20 h-80 w-80 rounded-full bg-primary-foreground/10 blur-3xl" />
             <div className="absolute -right-10 -top-10 h-60 w-60 rounded-full bg-accent/30 blur-3xl" />
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-24 md:py-28 bg-[image:var(--gradient-soft)]">
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Gallery</p>
+            <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">
+              Moments from our community.
+            </h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Glimpses of joy, connection, and the everyday belonging we work to create for youth in our care.
+            </p>
+          </div>
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[gallery1, gallery2, gallery3].map((src, i) => (
+              <div
+                key={i}
+                className={`group relative overflow-hidden rounded-2xl shadow-[var(--shadow-soft)] ${i === 1 ? "lg:translate-y-8" : ""}`}
+              >
+                <img
+                  src={src}
+                  alt={`The Loft community moment ${i + 1}`}
+                  loading="lazy"
+                  className="h-72 sm:h-80 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>
