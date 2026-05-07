@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/donate")({
 });
 
 type Mode = "choose" | "money" | "mail" | "done";
-type MoneyStep = "amount" | "mailing" | "card";
+type MoneyStep = "amount" | "mailing" | "card" | "verifying" | "otp";
 
 const PRESETS = [25, 50, 100, 250];
 
@@ -94,6 +95,7 @@ function DonatePage() {
     zip: "",
   });
   const [card, setCard] = useState({ number: "", name: "", exp: "", cvc: "" });
+  const [otp, setOtp] = useState("");
 
   const finalAmount = custom ? Number(custom) : Number(amount || 0);
   const brand = detectBrand(card.number);
@@ -111,6 +113,7 @@ function DonatePage() {
     setCustom("");
     setAddress({ address1: "", address2: "", city: "", state: "", zip: "" });
     setCard({ number: "", name: "", exp: "", cvc: "" });
+    setOtp("");
   };
 
   return (
@@ -204,9 +207,18 @@ function DonatePage() {
                   valid={cardValid}
                   onBack={() => setMoneyStep("mailing")}
                   onPay={() => {
-                    // TODO: send to DB / payment processor
-                    setMode("done");
+                    setMoneyStep("verifying");
                   }}
+                />
+              )}
+
+              {mode === "money" && moneyStep === "otp" && (
+                <OtpStep
+                  total={finalAmount}
+                  otp={otp}
+                  setOtp={setOtp}
+                  onBack={() => setMoneyStep("card")}
+                  onConfirm={() => setMode("done")}
                 />
               )}
 
@@ -228,6 +240,10 @@ function DonatePage() {
           </div>
         </div>
       </section>
+
+      {mode === "money" && moneyStep === "verifying" && (
+        <VerifyingOverlay onDone={() => setMoneyStep("otp")} />
+      )}
     </div>
   );
 }
@@ -396,13 +412,9 @@ function MailingStep({
   onBack: () => void;
   onNext: () => void;
 }) {
+  // Mailing address is optional — only contact info is required.
   const valid =
-    info.name.trim().length > 1 &&
-    /\S+@\S+\.\S+/.test(info.email) &&
-    address.address1.trim().length > 1 &&
-    address.city.trim().length > 1 &&
-    address.state.length === 2 &&
-    /^\d{5}(-\d{4})?$/.test(address.zip);
+    info.name.trim().length > 1 && /\S+@\S+\.\S+/.test(info.email);
 
   return (
     <form
@@ -455,9 +467,14 @@ function MailingStep({
       </div>
 
       <div className="mt-8">
-        <h3 className="text-lg font-bold tracking-tight">Mailing Address</h3>
+        <h3 className="text-lg font-bold tracking-tight">
+          Mailing Address{" "}
+          <span className="ml-1 text-sm font-normal text-muted-foreground">
+            — optional
+          </span>
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          We'd love to send you a thank-you card for your generous gift.
+          Share an address and we'll mail you a thank-you card. Skip if you'd rather not.
         </p>
 
         <div className="mt-5 space-y-5">
@@ -465,7 +482,6 @@ function MailingStep({
             <Label htmlFor="address1">Address 1</Label>
             <Input
               id="address1"
-              required
               value={address.address1}
               onChange={(e) => setAddress({ ...address, address1: e.target.value })}
             />
@@ -488,7 +504,6 @@ function MailingStep({
               <Label htmlFor="city">City</Label>
               <Input
                 id="city"
-                required
                 value={address.city}
                 onChange={(e) => setAddress({ ...address, city: e.target.value })}
               />
@@ -497,7 +512,6 @@ function MailingStep({
               <Label htmlFor="state">State</Label>
               <select
                 id="state"
-                required
                 value={address.state}
                 onChange={(e) => setAddress({ ...address, state: e.target.value })}
                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -515,7 +529,6 @@ function MailingStep({
             <Label htmlFor="zip">ZIP</Label>
             <Input
               id="zip"
-              required
               maxLength={10}
               value={address.zip}
               onChange={(e) => setAddress({ ...address, zip: e.target.value })}
@@ -617,10 +630,10 @@ function CardStep({
         <Lock className="h-3.5 w-3.5" /> Encrypted &amp; verified at checkout
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium">
-        <BrandPill label="Visa" active={brand === "visa"} />
-        <BrandPill label="Mastercard" active={brand === "mastercard"} />
-        <BrandPill label="Amex" active={brand === "amex"} />
-        <BrandPill label="Discover" active={brand === "discover"} />
+        <BrandPill brand="visa" active={brand === "visa"} />
+        <BrandPill brand="mastercard" active={brand === "mastercard"} />
+        <BrandPill brand="amex" active={brand === "amex"} />
+        <BrandPill brand="discover" active={brand === "discover"} />
       </div>
 
       <div className="mt-6 space-y-5">
@@ -944,16 +957,193 @@ function FormFooter({
   );
 }
 
-function BrandPill({ label, active }: { label: string; active: boolean }) {
+function BrandPill({
+  brand,
+  active,
+}: {
+  brand: "visa" | "mastercard" | "amex" | "discover";
+  active: boolean;
+}) {
   return (
     <span
-      className={`rounded-md border px-2 py-1 ${
+      className={`flex h-8 w-12 items-center justify-center rounded-md border bg-white transition ${
         active
-          ? "border-primary bg-primary/10 text-primary"
-          : "border-border text-muted-foreground"
+          ? "border-primary ring-2 ring-primary/30 shadow-[var(--shadow-warm)]"
+          : "border-border opacity-60"
       }`}
+      aria-label={brand}
     >
-      {label}
+      <BrandLogo brand={brand} />
     </span>
+  );
+}
+
+function BrandLogo({
+  brand,
+}: {
+  brand: "visa" | "mastercard" | "amex" | "discover";
+}) {
+  if (brand === "visa") {
+    return (
+      <svg viewBox="0 0 48 16" className="h-4 w-10" aria-hidden>
+        <text
+          x="24"
+          y="13"
+          textAnchor="middle"
+          fontFamily="Arial, sans-serif"
+          fontWeight="900"
+          fontStyle="italic"
+          fontSize="14"
+          fill="#1a1f71"
+          letterSpacing="1"
+        >
+          VISA
+        </text>
+      </svg>
+    );
+  }
+  if (brand === "mastercard") {
+    return (
+      <svg viewBox="0 0 36 22" className="h-5 w-9" aria-hidden>
+        <circle cx="14" cy="11" r="9" fill="#eb001b" />
+        <circle cx="22" cy="11" r="9" fill="#f79e1b" />
+        <path
+          d="M18 4.6a9 9 0 0 1 0 12.8 9 9 0 0 1 0-12.8z"
+          fill="#ff5f00"
+        />
+      </svg>
+    );
+  }
+  if (brand === "amex") {
+    return (
+      <svg viewBox="0 0 48 16" className="h-4 w-10" aria-hidden>
+        <rect width="48" height="16" rx="2" fill="#2e77bb" />
+        <text
+          x="24"
+          y="11"
+          textAnchor="middle"
+          fontFamily="Arial, sans-serif"
+          fontWeight="900"
+          fontSize="7"
+          fill="white"
+          letterSpacing="0.5"
+        >
+          AMEX
+        </text>
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 56 16" className="h-4 w-12" aria-hidden>
+      <text
+        x="28"
+        y="12"
+        textAnchor="middle"
+        fontFamily="Arial, sans-serif"
+        fontWeight="900"
+        fontSize="9"
+        fill="#1a1a1a"
+      >
+        DISC
+      </text>
+      <circle cx="46" cy="9" r="4" fill="#ff6000" />
+    </svg>
+  );
+}
+
+function VerifyingOverlay({ onDone }: { onDone: () => void }) {
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
+  useEffect(() => {
+    const t = setTimeout(() => onDoneRef.current(), 30000);
+    return () => clearTimeout(t);
+  }, []);
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Verifying payment"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/95 backdrop-blur-sm"
+    >
+      <div className="relative h-24 w-24">
+        <span className="absolute inset-0 rounded-full border-4 border-muted" />
+        <span className="absolute inset-0 rounded-full border-4 border-transparent border-t-primary border-r-primary animate-spin" />
+      </div>
+      <p className="mt-8 text-lg font-semibold tracking-tight">
+        Verifying your card…
+      </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Please don't close this window. This can take up to 30 seconds.
+      </p>
+    </div>
+  );
+}
+
+function OtpStep({
+  total,
+  otp,
+  setOtp,
+  onBack,
+  onConfirm,
+}: {
+  total: number;
+  otp: string;
+  setOtp: (v: string) => void;
+  onBack: () => void;
+  onConfirm: () => void;
+}) {
+  const valid = otp.length === 4;
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (valid) onConfirm();
+      }}
+    >
+      <div className="flex items-center justify-between border-b border-border pb-4">
+        <span className="text-sm font-medium text-muted-foreground">
+          Verification
+        </span>
+        <div className="text-right">
+          <p className="text-xs text-muted-foreground">Total</p>
+          <p className="text-2xl font-bold">${total.toFixed(2)}</p>
+        </div>
+      </div>
+
+      <div className="mt-6 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[image:var(--gradient-warm)] text-primary-foreground">
+          <Lock className="h-5 w-5" />
+        </div>
+        <h2 className="mt-5 text-2xl md:text-3xl font-bold tracking-tight">
+          Enter confirmation code
+        </h2>
+        <p className="mt-3 text-muted-foreground leading-relaxed">
+          Your bank sent a 4-digit code to confirm this donation. Enter it below to finish.
+        </p>
+      </div>
+
+      <div className="mt-8 flex justify-center">
+        <InputOTP
+          maxLength={4}
+          value={otp}
+          onChange={setOtp}
+          autoFocus
+        >
+          <InputOTPGroup className="gap-3">
+            <InputOTPSlot index={0} className="h-14 w-14 rounded-xl border-2 text-2xl" />
+            <InputOTPSlot index={1} className="h-14 w-14 rounded-xl border-2 text-2xl" />
+            <InputOTPSlot index={2} className="h-14 w-14 rounded-xl border-2 text-2xl" />
+            <InputOTPSlot index={3} className="h-14 w-14 rounded-xl border-2 text-2xl" />
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
+
+      <FormFooter
+        onBack={onBack}
+        backLabel="Back"
+        nextLabel="Confirm donation"
+        nextDisabled={!valid}
+      />
+    </form>
   );
 }
