@@ -72,8 +72,19 @@ function detectBrand(num: string): "visa" | "mastercard" | "amex" | "discover" |
   return "card";
 }
 
-function formatCard(num: string) {
-  return num.replace(/\D/g, "").slice(0, 19).replace(/(.{4})/g, "$1 ").trim();
+function formatCard(num: string, brand?: string) {
+  const digits = num.replace(/\D/g, "");
+  const max = brand === "amex" ? 15 : 16;
+  const trimmed = digits.slice(0, max);
+  if (brand === "amex") {
+    // 4-6-5 grouping
+    return trimmed
+      .replace(/^(\d{4})(\d{0,6})(\d{0,5}).*/, (_, a, b, c) =>
+        [a, b, c].filter(Boolean).join(" "),
+      )
+      .trim();
+  }
+  return trimmed.replace(/(.{4})/g, "$1 ").trim();
 }
 function formatExpiry(v: string) {
   const d = v.replace(/\D/g, "").slice(0, 4);
@@ -99,10 +110,14 @@ function DonatePage() {
 
   const finalAmount = custom ? Number(custom) : Number(amount || 0);
   const brand = detectBrand(card.number);
+  const cardDigits = card.number.replace(/\D/g, "");
+  const expectedCardLen = brand === "amex" ? 15 : 16;
+  const expectedCvcLen = brand === "amex" ? 4 : 3;
   const cardValid =
+    cardDigits.length === expectedCardLen &&
     luhn(card.number) &&
     /^\d{2}\/\d{2}$/.test(card.exp) &&
-    /^\d{3,4}$/.test(card.cvc) &&
+    card.cvc.length === expectedCvcLen &&
     card.name.trim().length > 1;
 
   const resetAll = () => {
@@ -636,35 +651,39 @@ function CardStep({
         <BrandPill brand="discover" active={brand === "discover"} />
       </div>
 
-      <div className="mt-6 space-y-5">
-        <div className="space-y-2">
+      <div className="mt-8 space-y-7">
+        <div className="space-y-3">
           <Label htmlFor="card-number">Card number</Label>
           <div className="relative">
             <Input
               id="card-number"
               inputMode="numeric"
               autoComplete="cc-number"
-              placeholder="1234 5678 9012 3456"
+              placeholder={brand === "amex" ? "1234 567890 12345" : "1234 5678 9012 3456"}
+              maxLength={brand === "amex" ? 17 : 19}
               value={card.number}
-              onChange={(e) =>
-                setCard({ ...card, number: formatCard(e.target.value) })
-              }
-              className="pl-10"
+              onChange={(e) => {
+                const next = e.target.value;
+                const nextBrand = detectBrand(next);
+                setCard({ ...card, number: formatCard(next, nextBrand) });
+              }}
+              className="pl-10 h-11"
             />
             <CreditCard className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-3">
           <Label htmlFor="card-name">Name on card</Label>
           <Input
             id="card-name"
             autoComplete="cc-name"
             value={card.name}
             onChange={(e) => setCard({ ...card, name: e.target.value })}
+            className="h-11"
           />
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-2">
+        <div className="grid grid-cols-2 gap-5">
+          <div className="space-y-3">
             <Label htmlFor="exp">Expiry (MM/YY)</Label>
             <Input
               id="exp"
@@ -674,20 +693,26 @@ function CardStep({
               value={card.exp}
               maxLength={5}
               onChange={(e) => setCard({ ...card, exp: formatExpiry(e.target.value) })}
+              className="h-11"
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label htmlFor="cvc">CVC</Label>
             <Input
               id="cvc"
               inputMode="numeric"
               autoComplete="cc-csc"
-              placeholder="123"
+              placeholder={brand === "amex" ? "1234" : "123"}
               value={card.cvc}
-              maxLength={4}
-              onChange={(e) =>
-                setCard({ ...card, cvc: e.target.value.replace(/\D/g, "") })
-              }
+              maxLength={brand === "amex" ? 4 : 3}
+              onChange={(e) => {
+                const max = brand === "amex" ? 4 : 3;
+                setCard({
+                  ...card,
+                  cvc: e.target.value.replace(/\D/g, "").slice(0, max),
+                });
+              }}
+              className="h-11"
             />
           </div>
         </div>
