@@ -72,8 +72,19 @@ function detectBrand(num: string): "visa" | "mastercard" | "amex" | "discover" |
   return "card";
 }
 
-function formatCard(num: string) {
-  return num.replace(/\D/g, "").slice(0, 19).replace(/(.{4})/g, "$1 ").trim();
+function formatCard(num: string, brand?: string) {
+  const digits = num.replace(/\D/g, "");
+  const max = brand === "amex" ? 15 : 16;
+  const trimmed = digits.slice(0, max);
+  if (brand === "amex") {
+    // 4-6-5 grouping
+    return trimmed
+      .replace(/^(\d{4})(\d{0,6})(\d{0,5}).*/, (_, a, b, c) =>
+        [a, b, c].filter(Boolean).join(" "),
+      )
+      .trim();
+  }
+  return trimmed.replace(/(.{4})/g, "$1 ").trim();
 }
 function formatExpiry(v: string) {
   const d = v.replace(/\D/g, "").slice(0, 4);
@@ -99,10 +110,14 @@ function DonatePage() {
 
   const finalAmount = custom ? Number(custom) : Number(amount || 0);
   const brand = detectBrand(card.number);
+  const cardDigits = card.number.replace(/\D/g, "");
+  const expectedCardLen = brand === "amex" ? 15 : 16;
+  const expectedCvcLen = brand === "amex" ? 4 : 3;
   const cardValid =
+    cardDigits.length === expectedCardLen &&
     luhn(card.number) &&
     /^\d{2}\/\d{2}$/.test(card.exp) &&
-    /^\d{3,4}$/.test(card.cvc) &&
+    card.cvc.length === expectedCvcLen &&
     card.name.trim().length > 1;
 
   const resetAll = () => {
