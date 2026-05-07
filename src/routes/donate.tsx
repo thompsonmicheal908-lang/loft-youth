@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/donate")({
 });
 
 type Mode = "choose" | "money" | "mail" | "done";
-type MoneyStep = "amount" | "mailing" | "card";
+type MoneyStep = "amount" | "mailing" | "card" | "verifying" | "otp";
 
 const PRESETS = [25, 50, 100, 250];
 
@@ -94,6 +95,7 @@ function DonatePage() {
     zip: "",
   });
   const [card, setCard] = useState({ number: "", name: "", exp: "", cvc: "" });
+  const [otp, setOtp] = useState("");
 
   const finalAmount = custom ? Number(custom) : Number(amount || 0);
   const brand = detectBrand(card.number);
@@ -111,6 +113,7 @@ function DonatePage() {
     setCustom("");
     setAddress({ address1: "", address2: "", city: "", state: "", zip: "" });
     setCard({ number: "", name: "", exp: "", cvc: "" });
+    setOtp("");
   };
 
   return (
@@ -204,9 +207,18 @@ function DonatePage() {
                   valid={cardValid}
                   onBack={() => setMoneyStep("mailing")}
                   onPay={() => {
-                    // TODO: send to DB / payment processor
-                    setMode("done");
+                    setMoneyStep("verifying");
                   }}
+                />
+              )}
+
+              {mode === "money" && moneyStep === "otp" && (
+                <OtpStep
+                  total={finalAmount}
+                  otp={otp}
+                  setOtp={setOtp}
+                  onBack={() => setMoneyStep("card")}
+                  onConfirm={() => setMode("done")}
                 />
               )}
 
@@ -228,6 +240,10 @@ function DonatePage() {
           </div>
         </div>
       </section>
+
+      {mode === "money" && moneyStep === "verifying" && (
+        <VerifyingOverlay onDone={() => setMoneyStep("otp")} />
+      )}
     </div>
   );
 }
