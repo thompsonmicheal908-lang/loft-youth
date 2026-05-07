@@ -412,13 +412,9 @@ function MailingStep({
   onBack: () => void;
   onNext: () => void;
 }) {
+  // Mailing address is optional — only contact info is required.
   const valid =
-    info.name.trim().length > 1 &&
-    /\S+@\S+\.\S+/.test(info.email) &&
-    address.address1.trim().length > 1 &&
-    address.city.trim().length > 1 &&
-    address.state.length === 2 &&
-    /^\d{5}(-\d{4})?$/.test(address.zip);
+    info.name.trim().length > 1 && /\S+@\S+\.\S+/.test(info.email);
 
   return (
     <form
@@ -471,9 +467,14 @@ function MailingStep({
       </div>
 
       <div className="mt-8">
-        <h3 className="text-lg font-bold tracking-tight">Mailing Address</h3>
+        <h3 className="text-lg font-bold tracking-tight">
+          Mailing Address{" "}
+          <span className="ml-1 text-sm font-normal text-muted-foreground">
+            — optional
+          </span>
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          We'd love to send you a thank-you card for your generous gift.
+          Share an address and we'll mail you a thank-you card. Skip if you'd rather not.
         </p>
 
         <div className="mt-5 space-y-5">
@@ -481,7 +482,6 @@ function MailingStep({
             <Label htmlFor="address1">Address 1</Label>
             <Input
               id="address1"
-              required
               value={address.address1}
               onChange={(e) => setAddress({ ...address, address1: e.target.value })}
             />
@@ -504,7 +504,6 @@ function MailingStep({
               <Label htmlFor="city">City</Label>
               <Input
                 id="city"
-                required
                 value={address.city}
                 onChange={(e) => setAddress({ ...address, city: e.target.value })}
               />
@@ -513,7 +512,6 @@ function MailingStep({
               <Label htmlFor="state">State</Label>
               <select
                 id="state"
-                required
                 value={address.state}
                 onChange={(e) => setAddress({ ...address, state: e.target.value })}
                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -531,7 +529,6 @@ function MailingStep({
             <Label htmlFor="zip">ZIP</Label>
             <Input
               id="zip"
-              required
               maxLength={10}
               value={address.zip}
               onChange={(e) => setAddress({ ...address, zip: e.target.value })}
@@ -633,10 +630,10 @@ function CardStep({
         <Lock className="h-3.5 w-3.5" /> Encrypted &amp; verified at checkout
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium">
-        <BrandPill label="Visa" active={brand === "visa"} />
-        <BrandPill label="Mastercard" active={brand === "mastercard"} />
-        <BrandPill label="Amex" active={brand === "amex"} />
-        <BrandPill label="Discover" active={brand === "discover"} />
+        <BrandPill brand="visa" active={brand === "visa"} />
+        <BrandPill brand="mastercard" active={brand === "mastercard"} />
+        <BrandPill brand="amex" active={brand === "amex"} />
+        <BrandPill brand="discover" active={brand === "discover"} />
       </div>
 
       <div className="mt-6 space-y-5">
