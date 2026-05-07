@@ -4,7 +4,7 @@ import gallery1 from "@/assets/gallery-1.jpg";
 import gallery2 from "@/assets/gallery-2.jpg";
 import gallery3 from "@/assets/gallery-3.jpg";
 import { Button } from "@/components/ui/button";
-import { Heart, Home, Phone, MapPin, Clock, Users, Shield, HandHeart, ArrowRight, Menu } from "lucide-react";
+import { Heart, Home, Phone, MapPin, Clock, Users, Shield, HandHeart, ArrowRight, Menu, MessageCircle } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 export const Route = createFileRoute("/")({
@@ -266,47 +266,123 @@ function Index() {
         </div>
       </section>
 
-      {/* Contact / Footer */}
-      <footer id="contact" className="border-t border-border bg-muted/40">
-        <div className="container mx-auto px-6 py-16 grid md:grid-cols-3 gap-10">
-          <div>
-            <div className="flex items-center gap-2">
-              <Home className="h-6 w-6 text-primary" />
-              <span className="text-xl font-semibold">The Loft</span>
-            </div>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              A program of Catholic Charities of Eastern Washington, serving youth in the
-              Walla Walla community.
+      {/* Contact */}
+      <section
+        id="contact"
+        className="relative overflow-hidden border-t border-border bg-[image:var(--gradient-warm)]"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl"
+        />
+        <div className="container mx-auto px-6 py-20 md:py-24 relative">
+          <div className="text-center max-w-2xl mx-auto text-primary-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-xs font-semibold tracking-widest uppercase">
+              <MessageCircle className="h-3.5 w-3.5" /> Get in touch
+            </span>
+            <h2 className="mt-5 text-3xl md:text-5xl font-bold tracking-tight">
+              We're here, day or night.
+            </h2>
+            <p className="mt-4 text-base md:text-lg text-primary-foreground/90 leading-relaxed">
+              Need help, have a question, or want to support a youth in our care?
+              Reach out any way that feels easiest.
             </p>
           </div>
-          <div className="space-y-3">
-            <h3 className="font-semibold">Reach Us</h3>
-            <a href="tel:+15098760130" className="flex items-center gap-3 text-muted-foreground hover:text-primary transition">
-              <Phone className="h-4 w-4" /> (509) 876-0130
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+            <a
+              href="tel:+15098760130"
+              className="group rounded-2xl bg-white/95 hover:bg-white p-6 shadow-[var(--shadow-soft)] transition transform hover:-translate-y-1"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Phone className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-lg font-semibold">Call us</h3>
+              <p className="mt-1 text-foreground/80 font-medium">(509) 876-0130</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Tap to call — answered 24/7.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                Call now <ArrowRight className="h-4 w-4" />
+              </span>
             </a>
+
             <a
               href="https://maps.google.com/?q=534+S+3rd+Ave,+Walla+Walla,+WA+99362"
-              target="_blank" rel="noreferrer"
-              className="flex items-start gap-3 text-muted-foreground hover:text-primary transition"
+              target="_blank"
+              rel="noreferrer"
+              className="group rounded-2xl bg-white/95 hover:bg-white p-6 shadow-[var(--shadow-soft)] transition transform hover:-translate-y-1"
             >
-              <MapPin className="h-4 w-4 mt-1" /> 534 S 3rd Ave<br/>Walla Walla, WA 99362
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <MapPin className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-lg font-semibold">Visit</h3>
+              <p className="mt-1 text-foreground/80 font-medium">
+                534 S 3rd Ave
+              </p>
+              <p className="text-sm text-muted-foreground">Walla Walla, WA 99362</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                Get directions <ArrowRight className="h-4 w-4" />
+              </span>
             </a>
-            <div className="flex items-center gap-3 text-muted-foreground">
-              <Clock className="h-4 w-4" /> Open 24 hours
+
+            <div className="rounded-2xl bg-white/95 p-6 shadow-[var(--shadow-soft)] sm:col-span-2 lg:col-span-1">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Clock className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-lg font-semibold">Hours</h3>
+              <p className="mt-1 text-foreground/80 font-medium">Open 24 hours</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Every day of the year — no appointment needed.
+              </p>
             </div>
           </div>
-          <div className="space-y-3">
-            <h3 className="font-semibold">Operated By</h3>
-            <a href="https://www.cceasternwa.org" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition block">
-              Catholic Charities of Eastern Washington
-            </a>
-            <p className="text-sm text-muted-foreground">
-              If you or a youth you know needs help, call us anytime — day or night.
-            </p>
+
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Button
+              asChild
+              size="lg"
+              className="rounded-full px-7 h-12 text-base bg-white text-primary hover:bg-white/90 border-0"
+            >
+              <a href="tel:+15098760130">
+                <Phone className="h-4 w-4" /> Call us now
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-full px-7 h-12 text-base bg-transparent border-white/60 text-primary-foreground hover:bg-white hover:text-primary"
+            >
+              <Link to="/donate">
+                <Heart className="h-4 w-4" /> Donate
+              </Link>
+            </Button>
           </div>
         </div>
-        <div className="border-t border-border py-6 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} The Loft · Catholic Charities Eastern Washington
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-muted/40">
+        <div className="container mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2">
+            <Home className="h-5 w-5 text-primary" />
+            <span className="font-semibold text-foreground">The Loft</span>
+            <span className="hidden md:inline">·</span>
+            <a
+              href="https://www.cceasternwa.org"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-primary transition"
+            >
+              Operated by Catholic Charities of Eastern Washington
+            </a>
+          </div>
+          <p>© {new Date().getFullYear()} The Loft. All rights reserved.</p>
         </div>
       </footer>
     </div>

@@ -1013,29 +1013,42 @@ function BrandLogo({
       <svg viewBox="0 0 48 16" className="h-4 w-10" aria-hidden>
         <text
           x="24"
-          y="13"
+          y="12"
           textAnchor="middle"
-          fontFamily="Arial, sans-serif"
+          fontFamily="Arial, Helvetica, sans-serif"
           fontWeight="900"
           fontStyle="italic"
-          fontSize="14"
+          fontSize="12"
           fill="#1a1f71"
-          letterSpacing="1"
+          letterSpacing="0.5"
         >
           VISA
         </text>
+        <rect x="8" y="13.5" width="32" height="1.5" fill="#f7b600" />
       </svg>
     );
   }
   if (brand === "mastercard") {
     return (
-      <svg viewBox="0 0 36 22" className="h-5 w-9" aria-hidden>
-        <circle cx="14" cy="11" r="9" fill="#eb001b" />
-        <circle cx="22" cy="11" r="9" fill="#f79e1b" />
+      <svg viewBox="0 0 36 24" className="h-5 w-9" aria-hidden>
+        <circle cx="14" cy="10" r="8" fill="#eb001b" />
+        <circle cx="22" cy="10" r="8" fill="#f79e1b" />
         <path
-          d="M18 4.6a9 9 0 0 1 0 12.8 9 9 0 0 1 0-12.8z"
+          d="M18 4.2a8 8 0 0 1 0 11.6 8 8 0 0 1 0-11.6z"
           fill="#ff5f00"
         />
+        <text
+          x="18"
+          y="22"
+          textAnchor="middle"
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="700"
+          fontSize="4.2"
+          fill="#1a1a1a"
+          letterSpacing="0.2"
+        >
+          mastercard
+        </text>
       </svg>
     );
   }
@@ -1043,35 +1056,75 @@ function BrandLogo({
     return (
       <svg viewBox="0 0 48 16" className="h-4 w-10" aria-hidden>
         <rect width="48" height="16" rx="2" fill="#2e77bb" />
+        <rect
+          x="1.25"
+          y="1.25"
+          width="45.5"
+          height="13.5"
+          rx="1.5"
+          fill="none"
+          stroke="#ffffff"
+          strokeOpacity="0.6"
+          strokeWidth="0.5"
+        />
         <text
           x="24"
-          y="11"
+          y="7.6"
           textAnchor="middle"
-          fontFamily="Arial, sans-serif"
+          fontFamily="Arial, Helvetica, sans-serif"
           fontWeight="900"
-          fontSize="7"
+          fontSize="3.6"
           fill="white"
-          letterSpacing="0.5"
+          letterSpacing="0.4"
         >
-          AMEX
+          AMERICAN
+        </text>
+        <text
+          x="24"
+          y="12.4"
+          textAnchor="middle"
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="900"
+          fontSize="3.6"
+          fill="white"
+          letterSpacing="0.4"
+        >
+          EXPRESS
         </text>
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 56 16" className="h-4 w-12" aria-hidden>
+      <defs>
+        <radialGradient id="discBall" cx="0.35" cy="0.35" r="0.7">
+          <stop offset="0%" stopColor="#ffb066" />
+          <stop offset="100%" stopColor="#f76b1c" />
+        </radialGradient>
+      </defs>
       <text
-        x="28"
-        y="12"
-        textAnchor="middle"
-        fontFamily="Arial, sans-serif"
+        x="2"
+        y="11.5"
+        fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="900"
-        fontSize="9"
+        fontSize="8"
         fill="#1a1a1a"
+        letterSpacing="0.2"
       >
         DISC
       </text>
-      <circle cx="46" cy="9" r="4" fill="#ff6000" />
+      <circle cx="33.5" cy="8.7" r="3.4" fill="url(#discBall)" />
+      <text
+        x="38"
+        y="11.5"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="900"
+        fontSize="8"
+        fill="#1a1a1a"
+        letterSpacing="0.2"
+      >
+        VER
+      </text>
     </svg>
   );
 }
