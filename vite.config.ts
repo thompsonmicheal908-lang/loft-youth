@@ -6,4 +6,10 @@
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig();
+export default defineConfig({
+  // Disable the Cloudflare Workers plugin and build for Vercel instead.
+  cloudflare: false,
+  tanstackStart: {
+    target: "vercel",
+  },
+});
