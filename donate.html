@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate — The Loft</title>
+    <meta name="description" content="Support youth ages 12–17 in Walla Walla. Give monetarily or send a gift by mail." />
+    <meta property="og:title" content="Donate — The Loft" />
+    <meta property="og:description" content="Help us keep the lights on for a young person tonight." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body class="bg-background text-foreground min-h-screen">
+    <header class="border-b border-border">
+      <div class="container mx-auto flex items-center justify-between px-6 py-6">
+        <a href="/" class="flex items-center gap-2 text-primary">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="text-xl font-semibold tracking-tight">The Loft</span>
+        </a>
+        <a href="/" class="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition">← Back home</a>
+      </div>
+    </header>
+
+    <section class="relative overflow-hidden py-12 md:py-20">
+      <div class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full opacity-20 blur-3xl animate-float" style="background: var(--gradient-warm);"></div>
+      <div class="pointer-events-none absolute -bottom-32 -right-20 h-80 w-80 rounded-full opacity-30 blur-3xl animate-float" style="background: var(--accent); animation-delay: 1.5s;"></div>
+
+      <div class="container relative mx-auto px-6 max-w-2xl">
+        <div class="text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Donate</p>
+          <h1 class="mt-4 text-4xl md:text-5xl font-bold tracking-tight leading-tight">Choose how you'd like to give.</h1>
+          <p class="mt-4 text-muted-foreground leading-relaxed">Every gift — money or mail — helps a young person in Walla Walla feel safe tonight.</p>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-border bg-card p-6 md:p-10" style="box-shadow: var(--shadow-soft);">
+          <div id="donate-app"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="overlay-root"></div>
+
+    <script type="module" src="/src/donate.js"></script>
+  </body>
+</html>
